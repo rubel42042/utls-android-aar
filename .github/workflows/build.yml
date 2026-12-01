@@ -22,7 +22,7 @@ jobs:
 
       - name: Build utlsproxy.aar
         run: |
-          go get github.com/refraction-networking/utls@latest golang.org/x/net@latest
+          go get github.com/refraction-networking/utls@latest golang.org/x/net@latest golang.org/x/crypto/x509roots/fallback@latest
           go get -tool golang.org/x/mobile/cmd/gobind
           go mod tidy
           go get golang.org/x/mobile/bind@latest
