@@ -22,11 +22,15 @@ jobs:
 
       - name: Build utlsproxy.aar
         run: |
-          go get github.com/refraction-networking/utls@latest golang.org/x/net@latest golang.org/x/mobile/bind@latest
+          go get github.com/refraction-networking/utls@latest golang.org/x/net@latest
+          go get -tool golang.org/x/mobile/cmd/gobind
           go mod tidy
+          go get golang.org/x/mobile/bind@latest
           go install golang.org/x/mobile/cmd/gomobile@latest
-          $(go env GOPATH)/bin/gomobile init
-          $(go env GOPATH)/bin/gomobile bind -v -target=android/arm64 -androidapi=24 -o utlsproxy.aar .
+          go install golang.org/x/mobile/cmd/gobind@latest
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          gomobile init
+          gomobile bind -v -target=android/arm64 -androidapi=24 -o utlsproxy.aar .
 
       - uses: actions/upload-artifact@v4
         with:
